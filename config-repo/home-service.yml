@@ -1,0 +1,26 @@
+server:
+  port: 8083
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/mlofa-realm
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+
+# Konfiguracja kafelków (źródło prawdy dla strony startowej)
+mlofa:
+  home:
+    tiles:
+      - id: todo
+        title: "To-Do"
+        description: "Zadania"
+        icon: "checklist"
+        route: "/todo"
+        apiBase: "/api/todos"
+        requiredRoles: ["user"]

@@ -10,12 +10,19 @@ spring:
       default-filters:
         - TokenRelay
       routes:
+        - id: home-service
+          uri: lb://home-service
+          predicates:
+            - Path=/api/home/**
+          filters:
+            - TokenRelay
+
         - id: todo-service
           uri: lb://todo-service
           predicates:
             - Path=/api/todos/**,/api/me/**
           filters:
-            - StripPrefix=0
+            - TokenRelay
 
   security:
     oauth2:
