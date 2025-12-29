@@ -1,0 +1,44 @@
+{
+  "id": "mlofa-realm",
+  "realm": "mlofa-realm",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "user" },
+      { "name": "admin" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mlofa-api-gateway-client",
+      "enabled": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:9090/*"
+      ],
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": true,
+      "attributes": {},
+      "secret": "Ggx7aqKEAhC7y4hzGiFgSo9HAcLXvADn"
+    }
+  ],
+  "users": [
+    {
+      "username": "test.user",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "test.user@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test.user",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["user"]
+    }
+  ]
+}
+

@@ -3,14 +3,15 @@ version: '3.9'
 services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.2.0
-    command: start-dev
+    command: start-dev --import-realm
     ports:
       - "9090:8080"
     volumes:
-      - keycloak_data:/opt/keycloak/data/mlofa
+      - keycloak_data:/opt/keycloak/data
+      - ./keycloak:/opt/keycloak/data/import:ro
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
 
 volumes:
   keycloak_data:
