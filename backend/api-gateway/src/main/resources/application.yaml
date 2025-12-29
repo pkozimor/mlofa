@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: mlofa-api-gateway-client
+            client-secret: b1qyCo77MvrZmRvKRArht0JVyxsehZLc
+            scope: ["openid", "profile"]
+            redirect-uri: http://localhost:9090/login/oauth2/code/keycloak
+            authorization-grant-type: authorization_code
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:9090/realms/mlofa-realm
+
+server:
+  port: 8080
+
