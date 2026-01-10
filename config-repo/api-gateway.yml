@@ -20,7 +20,7 @@ spring:
         - id: todo-service
           uri: lb://todo-service
           predicates:
-            - Path=/api/todos/**,/api/me/**
+            - Path=/api/todos/**,/api/me/**,/api/ping
           filters:
             - TokenRelay
 
@@ -37,6 +37,17 @@ spring:
         provider:
           keycloak:
             issuer-uri: ${MLOFA_OIDC_ISSUER_URI:http://localhost:9090/realms/mlofa-realm}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.security: DEBUG
 
 eureka:
   client:
