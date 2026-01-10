@@ -15,7 +15,7 @@
       "publicClient": false,
       "protocol": "openid-connect",
       "redirectUris": [
-        "http://localhost:9090/*"
+        "http://localhost:8080/login/oauth2/code/*"
       ],
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": true,
