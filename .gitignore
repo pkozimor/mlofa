@@ -1,1 +1,15 @@
-/mlofa.iml
+# IntelliJ IDEA
+*.iml
+.idea/
+*.iws
+*.ipr
+
+# Maven
+target/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
