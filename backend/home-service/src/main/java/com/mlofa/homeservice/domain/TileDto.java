@@ -9,6 +9,7 @@ public record TileDto(
         String icon,
         String route,
         String apiBase,
+        Integer order,
         List<String> requiredRoles
 ) {
 }

@@ -1,5 +1,9 @@
+server:
+  port: 8083
+
 spring:
   application:
     name: home-service
   config:
-    import: "configserver:http://localhost:8888"
+    import: "optional:configserver:http://localhost:8888"
+

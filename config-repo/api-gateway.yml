@@ -37,6 +37,10 @@ spring:
         provider:
           keycloak:
             issuer-uri: ${MLOFA_OIDC_ISSUER_URI:http://localhost:9090/realms/mlofa-realm}
+      resourceserver:
+        jwt:
+          issuer-uri: ${MLOFA_OIDC_ISSUER_URI:http://localhost:9090/realms/mlofa-realm}
+          jwk-set-uri: ${MLOFA_OIDC_ISSUER_URI:http://localhost:9090/realms/mlofa-realm}/protocol/openid-connect/certs
 
 management:
   endpoints:

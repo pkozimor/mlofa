@@ -22,6 +22,25 @@
       "standardFlowEnabled": true,
       "attributes": {},
       "secret": "Ggx7aqKEAhC7y4hzGiFgSo9HAcLXvADn"
+    },
+    {
+      "clientId": "mlofa-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "directAccessGrantsEnabled": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "oauth2.pkce.code.challenge.method": "S256"
+      }
     }
   ],
   "users": [

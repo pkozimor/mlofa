@@ -21,8 +21,17 @@ mlofa:
     tiles:
       - id: todo
         title: "To-Do"
-        description: "Zadania"
-        icon: "checklist"
+        description: "Zarządzaj swoimi zadaniami"
+        icon: "✓"
         route: "/todo"
         apiBase: "/api/todos"
+        order: 1
         requiredRoles: ["user"]
+      - id: home
+        title: "Strona główna"
+        description: "Powrót do strony głównej"
+        icon: "🏠"
+        route: "/home"
+        apiBase: "/api/home"
+        order: 0
+        requiredRoles: []
